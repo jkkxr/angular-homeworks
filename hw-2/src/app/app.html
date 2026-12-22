@@ -1,0 +1,26 @@
+<ol>
+  @for(product of products; track product.id){
+    <li>
+      {{product.name | uppercase}}: {{product.price | currency:'UAH':'symbol-narrow'}},
+
+      @if(product.status == 'available') {
+        <div>є в наявності,</div>
+    } @else if (product.status == 'outOfStock') {
+      <div>немає в наявності,</div>
+    }
+    @switch(product.status){
+      @case ('available'){
+        <div>доступний,</div>
+      }
+      @case('outOfStock'){
+        <div>відсутній,</div>
+      }
+    }
+
+    <div>опис: {{product.desc | shortText:limit}}</div>
+
+    <button [disabled]="product.status == 'outOfStock'">купити</button>
+    
+    </li>
+}
+</ol>

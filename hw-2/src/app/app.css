@@ -1,0 +1,17 @@
+button{
+    margin-top: 5px;
+    padding: 3px;
+    color:#C0C0C0;
+    background-color: black;
+}
+
+button:disabled{
+    color: black;
+    background-color: rgb(73, 70, 70);
+}
+
+ol {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
