@@ -1,0 +1,38 @@
+<div class="cards">
+    @for (product of products; track product.id) {
+    <div class="card"
+    [ngStyle]="{
+      color: product.isAvailable && product.quantity >= 5? 'green' 
+      : (product.quantity < 5 && product.isAvailable? 'orange' : '#c0c0c0')
+    }"
+    [ngClass]="{
+      'opacity-card': product.isAvailable === false || product.quantity <=0,
+      'prom-border': product.isPromotional
+    }">
+    @if(product.isPromotional){
+      <span class="prom-text">PROMOTION!!</span>
+    }
+      {{product.name}}: {{product.quantity}} items
+      <button [disabled]="product.isAvailable === false || product.quantity === 0">Buy</button>
+    </div>
+  }
+</div>
+
+
+
+<div class="container">
+  <p>Успішність студента</p>
+  <p>Bobik</p>
+  <p>Кількість балів: {{points}}/100</p>
+  <div class="back">
+  <div class="progress"
+  [ngStyle]="{
+    width: points + '%',
+  }" 
+  [ngClass]="getCurrStatus().class"></div>
+  <!-- також можна було зробити отак для фону в [ngStyle]: backgroundColor: points < 60? 'red' : (points >= 60 && points <= 79? 'orange' : 'green') -->
+</div>
+<p [ngClass]="getCurrStatus().class">{{getCurrStatus().text}}</p>
+<button class="bt2" (click)="subPoints()" [disabled]="points <= 0">-5 балів</button>
+<button class="bt2" (click)="addPoints()" [disabled]="points >= 100">+5 балів</button>
+</div>
